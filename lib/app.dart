@@ -1,7 +1,8 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:keyo/pages/login_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:keyo/pages/dashboard_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -9,8 +10,14 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-    FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-    return MaterialApp(home: DashboardPage());
+    return MaterialApp(
+      theme: ThemeData(
+        // Applies Inter across all default Material text styles
+        textTheme: GoogleFonts.interTextTheme(
+          Theme.of(context).textTheme
+        ),
+      ),
+      home: const LoginPage(),
+    );
   }
 }
