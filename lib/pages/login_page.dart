@@ -1,3 +1,4 @@
+import 'package:keyo/widgets/blue_button_widget.dart';
 import 'package:keyo/widgets/mychekbox_widget.dart';
 import 'package:keyo/widgets/textfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -125,27 +126,8 @@ class _LoginPageState extends State<LoginPage> {
                           _gap15,
                         ],
                       ),
-                      SizedBox(
-                        width: .infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xFF68A4EC),
-                            foregroundColor: Color(0xFF101C2D),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: .circular(12),
-                            ),
-                          ),
-                          onPressed: () {},
-                          child: Text(
-                            "Login",
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: .w800,
-                              color: Color(0xFF101C2D),
-                            ),
-                          ),
-                        ),
+                      BlueButton(
+                        lable: "Sign In",
                       ),
                     ],
                   ),
