@@ -1,6 +1,7 @@
 import 'package:keyo/widgets/blue_button_widget.dart';
 import 'package:keyo/widgets/mychekbox_widget.dart';
 import 'package:keyo/widgets/textfield_widget.dart';
+import 'package:keyo/pages/dashboard_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginPage extends StatefulWidget {
@@ -18,7 +19,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0x00131313),
+      backgroundColor: const Color(0xFF131313),
 
       body: Form(
         child: SafeArea(
@@ -128,6 +129,13 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       BlueButton(
                         lable: "Sign In",
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) => const DashboardPage(),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),

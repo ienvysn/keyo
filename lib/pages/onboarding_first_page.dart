@@ -17,7 +17,7 @@ class OnboardingPage extends StatelessWidget {
       currentPage: 1,
       onNext: () {
         Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const OnboardingSecond()),
+          MaterialPageRoute(builder: (context) => const OnboardingSecond()),
         );
       },
     );
