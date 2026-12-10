@@ -130,7 +130,7 @@ class _LoginPageState extends State<LoginPage> {
                       BlueButton(
                         lable: "Sign In",
                         onPressed: () {
-                          Navigator.of(context).push(
+                          Navigator.of(context).pushReplacement(
                             MaterialPageRoute(
                               builder: (context) => const DashboardPage(),
                             ),

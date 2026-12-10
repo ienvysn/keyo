@@ -27,7 +27,8 @@ class OnboardingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       // appBar: AppBar(),
-      backgroundColor: Color(0x00131313),
+
+      backgroundColor: const Color(0xFF131313),
 
       body: Padding(
         padding: const EdgeInsets.only(

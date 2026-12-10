@@ -23,3 +23,4 @@ class OnboardingPage extends StatelessWidget {
     );
   }
 }
+

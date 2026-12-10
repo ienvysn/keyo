@@ -1,5 +1,5 @@
 import 'package:flutter_lucide/flutter_lucide.dart';
-import 'package:keyo/widgets/dashboard_item.dart';
+import 'package:keyo/widgets/dashboard_item_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -18,7 +18,7 @@ class _DashboardPageState extends State<DashboardPage> {
       //   title: Text("Dashbaord"),
 
       // ),
-      body: const SizedBox.expand(),
+      body: const SizedBox(),
       bottomNavigationBar: SizedBox(
         child: Container(
           decoration: const BoxDecoration(

@@ -16,7 +16,6 @@ class BlueButton extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: Color(0xFF68A4EC),
-          foregroundColor: Color(0xFF101C2D),
           shape: RoundedRectangleBorder(
             borderRadius: .circular(12),
           ),

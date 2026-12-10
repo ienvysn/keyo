@@ -23,3 +23,4 @@ class OnboardingSecond extends StatelessWidget {
     );
   }
 }
+

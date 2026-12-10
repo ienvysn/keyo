@@ -12,16 +12,16 @@ class OnboardingPill extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildPill(1),
+        buildPill(1),
         const SizedBox(width: 12),
-        _buildPill(2),
+        buildPill(2),
         const SizedBox(width: 12),
-        _buildPill(3),
+        buildPill(3),
       ],
     );
   }
 
-  Widget _buildPill(int page) {
+  Widget buildPill(int page) {
     final isActive = currentPage == page;
 
     return Container(

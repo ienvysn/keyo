@@ -5,6 +5,13 @@ import 'package:keyo/pages/onboarding_first_page.dart';
 import 'package:keyo/pages/onboarding_second_page.dart';
 import 'package:material_ui/material_ui.dart';
 
+class _AppPageTransitionsBuilder extends FadeForwardsPageTransitionsBuilder {
+  const _AppPageTransitionsBuilder();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 500);
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -13,8 +20,18 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-        // Applies Inter across all default Material text styles
+
+        canvasColor: const Color(0xFF131313),
+        colorScheme: const ColorScheme.dark(
+          surface: Color(0xFF131313),
+        ),
+        scaffoldBackgroundColor: const Color(0xFF131313),
         textTheme: GoogleFonts.interTextTheme(Theme.of(context).textTheme),
+        pageTransitionsTheme: const PageTransitionsTheme(
+          builders: {
+            TargetPlatform.android: _AppPageTransitionsBuilder(),
+          },
+        ),
       ),
       home: const OnboardingPage(),
     );
