@@ -1,17 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
 class MyTextField extends StatelessWidget {
-  const new({
+  const MyTextField({
     required this.hintText,
     this.inputIcon,
     this.isObscure = false,
-
     super.key,
   });
-  final String hintText;
 
+  final String hintText;
   final bool isObscure;
   final Icon? inputIcon;
+
+  static const Color _textColor = Color(0xFFDEDEDE);
+  static const Color _fillColor = Color(0xFF1B1B1B);
+  static const Color _borderColor = Color(0x003A3A3A);
+  static const Color _errorColor = Color(0xFFF87171);
 
   @override
   Widget build(BuildContext context) {
@@ -26,61 +30,59 @@ class MyTextField extends StatelessWidget {
       style: const TextStyle(
         fontFamily: 'Inter',
         fontWeight: FontWeight.w400,
-        color: Color(0xFFDEDEDE),
+        color: _textColor,
       ),
       decoration: InputDecoration(
         filled: true,
         suffixIcon: inputIcon,
-        fillColor: const Color(0xFF1B1B1B),
+        fillColor: _fillColor,
         labelStyle: const TextStyle(
           fontFamily: 'Inter',
           fontSize: 12,
-          color: Color(0xFFDEDEDE),
+          color: _textColor,
         ),
         hintText: hintText,
         hintStyle: const TextStyle(
           fontFamily: 'Inter',
           fontWeight: FontWeight.w400,
-          color: Color(0xFFDEDEDE),
+          color: _textColor,
           fontSize: 12,
         ),
-
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0x003a3a3a),
+            color: _borderColor,
             width: 5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0x003a3a3a),
-
+            color: _borderColor,
             width: 10,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0xFFF87171),
+            color: _errorColor,
             width: 1,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0xFFF87171),
+            color: _errorColor,
             width: 1,
           ),
         ),
         errorStyle: const TextStyle(
           fontFamily: 'Inter',
-          color: Color(0xFFF87171),
-          backgroundColor: Color(0x00000000),
+          color: _errorColor,
+          backgroundColor: Colors.transparent,
         ),
       ),
     );

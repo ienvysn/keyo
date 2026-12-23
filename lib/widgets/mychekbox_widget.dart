@@ -10,6 +10,8 @@ class MyCheckbox extends StatelessWidget {
   final bool rememberMe;
   final ValueChanged<bool> onChanged;
 
+  static const Color _activeColor = Color(0xFF68A4EC);
+
   @override
   Widget build(BuildContext context) {
     return Checkbox(
@@ -19,7 +21,7 @@ class MyCheckbox extends StatelessWidget {
         vertical: -4,
       ),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      activeColor: Color(0xFF68A4EC),
+      activeColor: _activeColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(5),
       ),
