@@ -6,6 +6,7 @@ import 'package:keyo/pages/trips_page.dart';
 import 'package:keyo/pages/vehicles_page.dart';
 import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/widgets/dashboard_item_widget.dart';
+import 'package:keyo/widgets/headers.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -37,9 +38,23 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            AppHeader(
+              avatarInitials: 'AM',
+              onNotificationsTap: () {},
+              onProfileTap: () {},
+            ),
+            Expanded(
+              child: IndexedStack(
+                index: _selectedIndex,
+                children: _pages,
+              ),
+            ),
+          ],
+        ),
       ),
       bottomNavigationBar: SizedBox(
         child: Container(
