@@ -1,4 +1,5 @@
 import 'package:flutter_svg/svg.dart';
+import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/widgets/blue_button_widget.dart';
 import 'package:keyo/widgets/onboaring_pill_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,16 +26,10 @@ class OnboardingWidget extends StatelessWidget {
   final int currentPage;
   final VoidCallback onNext;
 
-  static const Color _backgroundColor = Color(0xFF131313);
-  static const Color _sectionColor = Color(0xFF68A4EC);
-  static const Color _headingColor = Color(0xFFDEDEDE);
-  static const Color _subtextColor = Color(0xFFA5A5A5);
-  static const Color _subtextColor2 = Color(0xFFB1B1B1);
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _backgroundColor,
+      backgroundColor: AppColors.background,
       body: Padding(
         padding: const EdgeInsets.only(
           top: 140,
@@ -49,13 +44,13 @@ class OnboardingWidget extends StatelessWidget {
             ),
             Text(
               section,
-              style: const TextStyle(color: _sectionColor, fontSize: 12),
+              style: const TextStyle(color: AppColors.primary, fontSize: 12),
             ),
             const SizedBox(height: 10),
             Text(
               heading_1,
               style: const TextStyle(
-                color: _headingColor,
+                color: AppColors.textPrimary,
                 fontSize: 32,
                 fontWeight: FontWeight.w600,
               ),
@@ -63,7 +58,7 @@ class OnboardingWidget extends StatelessWidget {
             Text(
               heading_2,
               style: const TextStyle(
-                color: _headingColor,
+                color: AppColors.textPrimary,
                 fontSize: 32,
                 fontWeight: FontWeight.w600,
               ),
@@ -72,13 +67,16 @@ class OnboardingWidget extends StatelessWidget {
             Text(
               subtext_1,
               style: const TextStyle(
-                color: _subtextColor,
+                color: AppColors.textSecondary,
                 fontSize: 14,
               ),
             ),
             Text(
               subtext_2,
-              style: const TextStyle(color: _subtextColor2, fontSize: 14),
+              style: const TextStyle(
+                color: AppColors.textSecondar2,
+                fontSize: 14,
+              ),
             ),
             const SizedBox(height: 50),
             OnboardingPill(currentPage: currentPage),

@@ -1,3 +1,4 @@
+import 'package:keyo/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardNavItem extends StatelessWidget {
@@ -14,12 +15,9 @@ class DashboardNavItem extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
 
-  static const Color _activeColor = Color(0xFF68A4EC);
-  static const Color _inactiveColor = Color(0xFF999999);
-
   @override
   Widget build(BuildContext context) {
-    final color = selected ? _activeColor : _inactiveColor;
+    final color = selected ? AppColors.primary : AppColors.inactive;
 
     return InkWell(
       onTap: onTap,

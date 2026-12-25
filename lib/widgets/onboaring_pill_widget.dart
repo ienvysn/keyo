@@ -1,3 +1,4 @@
+import 'package:keyo/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingPill extends StatelessWidget {
@@ -7,9 +8,6 @@ class OnboardingPill extends StatelessWidget {
   });
 
   final int currentPage;
-
-  static const Color _activeColor = Color(0xFF6BA6F5);
-  static const Color _inactiveColor = Color(0xFF4A4A4A);
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +29,7 @@ class OnboardingPill extends StatelessWidget {
       width: isActive ? 45 : 12,
       height: 12,
       decoration: BoxDecoration(
-        color: isActive ? _activeColor : _inactiveColor,
+        color: isActive ? AppColors.primaryLight : AppColors.inactivePill,
         borderRadius: BorderRadius.circular(20),
       ),
     );

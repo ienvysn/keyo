@@ -1,4 +1,5 @@
 import 'package:keyo/pages/dashboard_page.dart';
+import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/utils/app_snackbar.dart';
 import 'package:keyo/widgets/blue_button_widget.dart';
 import 'package:keyo/widgets/mychekbox_widget.dart';
@@ -17,13 +18,10 @@ class _LoginPageState extends State<LoginPage> {
   final _gap15 = SizedBox(height: 15);
   bool _rememberMe = false;
 
-  static const Color _backgroundColor = Color(0xFF131313);
-  static const Color _textColor = Color(0xFFDEDEDE);
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _backgroundColor,
+      backgroundColor: AppColors.background,
       body: Form(
         child: SafeArea(
           child: Padding(
@@ -43,7 +41,7 @@ class _LoginPageState extends State<LoginPage> {
                               Text(
                                 "Welcome Back",
                                 style: TextStyle(
-                                  color: _textColor,
+                                  color: AppColors.textPrimary,
                                   fontSize: 30,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -54,7 +52,7 @@ class _LoginPageState extends State<LoginPage> {
                                 child: Text(
                                   "Sign in to keep your fleet moving",
                                   style: TextStyle(
-                                    color: _textColor,
+                                    color: AppColors.textPrimary,
                                     fontSize: 14,
                                   ),
                                 ),
@@ -73,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                           Text(
                             "Email Address",
                             style: TextStyle(
-                              color: _textColor,
+                              color: AppColors.textPrimary,
                               fontSize: 14,
                             ),
                           ),
@@ -87,7 +85,7 @@ class _LoginPageState extends State<LoginPage> {
                           Text(
                             "Password",
                             style: TextStyle(
-                              color: _textColor,
+                              color: AppColors.textPrimary,
                               fontSize: 14,
                             ),
                           ),
@@ -114,7 +112,7 @@ class _LoginPageState extends State<LoginPage> {
                                 "Remember me",
                                 style: TextStyle(
                                   fontSize: 15,
-                                  color: _textColor,
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
                             ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:keyo/pages/onboarding_second_page.dart';
 import 'package:keyo/widgets/onboarding_page_widget.dart';
 

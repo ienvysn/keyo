@@ -1,23 +1,23 @@
+import 'package:keyo/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum SnackbarType { success, error }
 
 class AppSnackbar {
-  static const Color _green = Color(0xFF90D8AD);
-  static const Color _red = Color(0xFFF38A83);
-
   static void show(
     BuildContext context, {
     required String title,
     required String message,
     required SnackbarType type,
   }) {
-    final Color color = type == SnackbarType.success ? _green : _red;
+    final Color color = type == SnackbarType.success
+        ? AppColors.success
+        : AppColors.errorSoft;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.transparent,
         padding: EdgeInsets.zero,
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 3),
@@ -42,23 +42,17 @@ class _SnackbarContent extends StatelessWidget {
   final String message;
   final Color color;
 
-  static const Color _bg = Color(0xFF222222);
-  static const Color _border = Color(0xFF3B3B3B);
-  static const Color _title = Color(0xFFDEDEDE);
-  static const Color _text = Color(0xFFABABAB);
-  static const Color _dismiss = Color(0xFFD3D3D3);
-
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(left: 16, top: 12, right: 12, bottom: 12),
       decoration: BoxDecoration(
-        color: _bg,
-        border: Border.all(color: _border),
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.borderSnackbar),
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.28),
+            color: AppColors.black.withValues(alpha: 0.28),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -84,7 +78,7 @@ class _SnackbarContent extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    color: _title,
+                    color: AppColors.textPrimary,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -93,7 +87,7 @@ class _SnackbarContent extends StatelessWidget {
                 Text(
                   message,
                   style: const TextStyle(
-                    color: _text,
+                    color: AppColors.textMuted,
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
@@ -109,7 +103,7 @@ class _SnackbarContent extends StatelessWidget {
               onPressed: () => ScaffoldMessenger.of(context).clearSnackBars(),
               style: TextButton.styleFrom(
                 padding: EdgeInsets.zero,
-                foregroundColor: _dismiss,
+                foregroundColor: AppColors.textDismiss,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),

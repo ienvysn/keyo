@@ -4,6 +4,7 @@ import 'package:keyo/pages/home_page.dart';
 import 'package:keyo/pages/more_page.dart';
 import 'package:keyo/pages/trips_page.dart';
 import 'package:keyo/pages/vehicles_page.dart';
+import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/widgets/dashboard_item_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,9 +16,6 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  static const Color _backgroundColor = Color(0xFF131313);
-  static const Color _borderColor = Color(0xFF2B2B2B);
-
   int _selectedIndex = 0;
 
   static const List<Widget> _pages = <Widget>[
@@ -38,7 +36,7 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _backgroundColor,
+      backgroundColor: AppColors.background,
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
@@ -46,7 +44,7 @@ class _DashboardPageState extends State<DashboardPage> {
       bottomNavigationBar: SizedBox(
         child: Container(
           decoration: const BoxDecoration(
-            border: Border(top: BorderSide(color: _borderColor)),
+            border: Border(top: BorderSide(color: AppColors.border)),
           ),
           child: SafeArea(
             child: Padding(

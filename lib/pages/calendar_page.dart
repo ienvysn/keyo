@@ -1,3 +1,4 @@
+import 'package:keyo/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CalendarPage extends StatelessWidget {
@@ -8,7 +9,7 @@ class CalendarPage extends StatelessWidget {
     return const Center(
       child: Text(
         'Calendar',
-        style: TextStyle(color: Colors.white, fontSize: 20),
+        style: TextStyle(color: AppColors.textWhite, fontSize: 20),
       ),
     );
   }
