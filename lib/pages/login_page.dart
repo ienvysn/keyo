@@ -3,7 +3,7 @@ import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/utils/app_snackbar.dart';
 import 'package:keyo/utils/credential_storage.dart';
 import 'package:keyo/widgets/blue_button_widget.dart';
-import 'package:keyo/widgets/mychekbox_widget.dart';
+import 'package:keyo/widgets/my_checkbox_widget.dart';
 import 'package:keyo/widgets/textfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +32,7 @@ class _LoginPageState extends State<LoginPage> {
     final credentials = await _credentialStorage.loadCredentials();
     if (!mounted || credentials == null) return;
     setState(() {
+      _rememberMe = true;
       _emailController.text = credentials.email;
       _passwordController.text = credentials.password;
     });
@@ -153,10 +154,14 @@ class _LoginPageState extends State<LoginPage> {
                       BlueButton(
                         lable: "Sign In",
                         onPressed: () async {
-                          await _credentialStorage.saveCredentials(
-                            email: _emailController.text,
-                            password: _passwordController.text,
-                          );
+                          if (_rememberMe) {
+                            await _credentialStorage.saveCredentials(
+                              email: _emailController.text,
+                              password: _passwordController.text,
+                            );
+                          } else {
+                            await _credentialStorage.clearCredentials();
+                          }
                           if (!context.mounted) return;
                           AppSnackbar.show(
                             context,

@@ -161,24 +161,6 @@ class AppTextStyles {
     color: AppColors.textSecondaryOnCard,
   );
 
-  static const TextStyle revenueHeading = TextStyle(
-    inherit: false,
-    fontFamily: 'Inter',
-    fontWeight: FontWeight.w400,
-    fontSize: 15,
-    letterSpacing: 0,
-    color: AppColors.textPrimary,
-  );
-
-  static const TextStyle revenueAdmin = TextStyle(
-    inherit: false,
-    fontFamily: 'Inter',
-    fontWeight: FontWeight.w400,
-    fontSize: 11,
-    letterSpacing: 0,
-    color: AppColors.textSecondaryOnCard,
-  );
-
   static const TextStyle bottomNavLabel = TextStyle(
     inherit: false,
     fontFamily: 'Inter',
@@ -186,14 +168,5 @@ class AppTextStyles {
     fontSize: 10,
     letterSpacing: 0,
     color: AppColors.textSecondaryOnCard,
-  );
-
-  static const TextStyle revenueAmount = TextStyle(
-    inherit: false,
-    fontFamily: 'Inter',
-    fontWeight: FontWeight.w400,
-    fontSize: 26,
-    letterSpacing: 0,
-    color: AppColors.textPrimary,
   );
 }

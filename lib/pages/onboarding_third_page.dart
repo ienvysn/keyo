@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:keyo/pages/login_page.dart';
 import 'package:keyo/widgets/onboarding_page_widget.dart';
 
-class OnbaordingThirdPage extends StatelessWidget {
-  const new({super.key});
+class OnboardingThirdPage extends StatelessWidget {
+  const OnboardingThirdPage({super.key});
 
   @override
   Widget build(BuildContext context) {

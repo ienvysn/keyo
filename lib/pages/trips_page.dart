@@ -71,6 +71,17 @@ class _TripsPageState extends State<TripsPage> {
 
   String _selectedFilter = 'All';
 
+  List<_TripData> get _visibleTrips {
+    final statusColor = switch (_selectedFilter) {
+      'Booked' => AppColors.statusBooked,
+      'Ongoing' => AppColors.statusOngoing,
+      'Completed' => AppColors.statusCompleted,
+      _ => null,
+    };
+    if (statusColor == null) return _trips;
+    return _trips.where((trip) => trip.statusColor == statusColor).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -101,10 +112,10 @@ class _TripsPageState extends State<TripsPage> {
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-            itemCount: _trips.length,
+            itemCount: _visibleTrips.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
-              final trip = _trips[index];
+              final trip = _visibleTrips[index];
               return TripCard(
                 reference: trip.reference,
                 plate: trip.plate,

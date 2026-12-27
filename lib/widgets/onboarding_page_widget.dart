@@ -1,7 +1,7 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/widgets/blue_button_widget.dart';
-import 'package:keyo/widgets/onboaring_pill_widget.dart';
+import 'package:keyo/widgets/onboarding_pill_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingWidget extends StatelessWidget {

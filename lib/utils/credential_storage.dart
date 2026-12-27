@@ -20,4 +20,10 @@ class CredentialStorage {
     if (email == null || password == null) return null;
     return (email: email, password: password);
   }
+
+  Future<void> clearCredentials() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_emailKey);
+    await prefs.remove(_passwordKey);
+  }
 }

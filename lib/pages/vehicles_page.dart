@@ -71,6 +71,19 @@ class _VehiclesPageState extends State<VehiclesPage> {
 
   String _selectedFilter = 'All';
 
+  List<_VehicleData> get _visibleVehicles {
+    final statusColor = switch (_selectedFilter) {
+      'Available' => AppColors.vehicleAvailable,
+      'Rented' => AppColors.vehicleRented,
+      'In maintenance' => AppColors.vehicleMaintenance,
+      _ => null,
+    };
+    if (statusColor == null) return _vehicles;
+    return _vehicles
+        .where((vehicle) => vehicle.statusColor == statusColor)
+        .toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -95,10 +108,10 @@ class _VehiclesPageState extends State<VehiclesPage> {
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-            itemCount: _vehicles.length,
+            itemCount: _visibleVehicles.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
-              final vehicle = _vehicles[index];
+              final vehicle = _visibleVehicles[index];
               return VehicleCard(
                 plate: vehicle.plate,
                 model: vehicle.model,

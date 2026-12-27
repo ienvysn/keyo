@@ -25,7 +25,6 @@ class AppColors {
   static const Color statusOngoing = vehicleStrip;
   static const Color statusCompleted = Color(0xFF70CD91);
   static const Color statusCancelled = Color(0xFFFFB020);
-  static const Color chartBar = Color(0xFF454545);
 
   // Vehicle status strips
   static const Color vehicleAvailable = statusCompleted;

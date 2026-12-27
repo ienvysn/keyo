@@ -123,10 +123,10 @@ class _FleetSummary extends StatelessWidget {
   const _FleetSummary();
 
   MetricTile _tile(_MetricData data) => MetricTile(
-        label: data.label,
-        count: data.count,
-        countColor: data.countColor,
-      );
+    label: data.label,
+    count: data.count,
+    countColor: data.countColor,
+  );
 
   @override
   Widget build(BuildContext context) {

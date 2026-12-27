@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:keyo/pages/onbaording_third_page.dart';
+import 'package:keyo/pages/onboarding_third_page.dart';
 import 'package:keyo/widgets/onboarding_page_widget.dart';
 
 class OnboardingSecond extends StatelessWidget {
@@ -17,7 +17,7 @@ class OnboardingSecond extends StatelessWidget {
       currentPage: 2,
       onNext: () {
         Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const OnbaordingThirdPage()),
+          MaterialPageRoute(builder: (context) => const OnboardingThirdPage()),
         );
       },
     );
