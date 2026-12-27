@@ -1,6 +1,7 @@
 import 'package:keyo/pages/dashboard_page.dart';
 import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/utils/app_snackbar.dart';
+import 'package:keyo/utils/credential_storage.dart';
 import 'package:keyo/widgets/blue_button_widget.dart';
 import 'package:keyo/widgets/mychekbox_widget.dart';
 import 'package:keyo/widgets/textfield_widget.dart';
@@ -14,9 +15,34 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _credentialStorage = CredentialStorage();
   final _gap10 = SizedBox(height: 10);
   final _gap15 = SizedBox(height: 15);
   bool _rememberMe = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedCredentials();
+  }
+
+  Future<void> _loadSavedCredentials() async {
+    final credentials = await _credentialStorage.loadCredentials();
+    if (!mounted || credentials == null) return;
+    setState(() {
+      _emailController.text = credentials.email;
+      _passwordController.text = credentials.password;
+    });
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -78,8 +104,10 @@ class _LoginPageState extends State<LoginPage> {
                           const SizedBox(
                             height: 10,
                           ),
-                          const MyTextField(
+                          MyTextField(
+                            controller: _emailController,
                             hintText: "Email",
+                            validationMessage: 'Please enter your email',
                           ),
                           _gap15,
                           Text(
@@ -90,9 +118,11 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                           ),
                           _gap10,
-                          const MyTextField(
+                          MyTextField(
+                            controller: _passwordController,
                             hintText: "********",
                             isObscure: true,
+                            validationMessage: 'Please enter your password',
                             inputIcon: Icon(
                               Icons.remove_red_eye_outlined,
                             ),
@@ -122,7 +152,12 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       BlueButton(
                         lable: "Sign In",
-                        onPressed: () {
+                        onPressed: () async {
+                          await _credentialStorage.saveCredentials(
+                            email: _emailController.text,
+                            password: _passwordController.text,
+                          );
+                          if (!context.mounted) return;
                           AppSnackbar.show(
                             context,
                             title: 'Welcome back',
