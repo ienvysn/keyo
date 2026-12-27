@@ -1,11 +1,7 @@
 import 'package:keyo/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A single activity line inside an [ActivityPanel]: a slim status strip on the
-/// left and two lines of text (plate number above the supporting detail).
-///
-/// Has no card border or radius of its own; the parent panel supplies those
-/// and places dividers between rows.
+
 class VehicleActivityRow extends StatelessWidget {
   const VehicleActivityRow({
     super.key,

@@ -12,10 +12,7 @@ const double _kLeadingIconSize = 22;
 const double _kBellIconSize = 20;
 const double _kAvatarSize = 32;
 
-/// A transparent 64px header for the app's root screens.
-///
-/// Leading key icon, left-aligned title, notification button and avatar.
-/// Meant to be placed inside a [SafeArea] on a screen with the app background.
+
 class AppHeader extends StatelessWidget {
   const AppHeader({
     super.key,

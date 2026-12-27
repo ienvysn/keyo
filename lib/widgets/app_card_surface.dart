@@ -1,10 +1,7 @@
 import 'package:keyo/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Rounded bordered surface shared by the app's cards.
-///
-/// The border is painted in the foreground so an edge-to-edge status strip
-/// cannot cover it.
+
 class AppCardSurface extends StatelessWidget {
   const AppCardSurface({
     super.key,

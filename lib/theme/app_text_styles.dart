@@ -179,6 +179,15 @@ class AppTextStyles {
     color: AppColors.textSecondaryOnCard,
   );
 
+  static const TextStyle bottomNavLabel = TextStyle(
+    inherit: false,
+    fontFamily: 'Inter',
+    fontWeight: FontWeight.w400,
+    fontSize: 10,
+    letterSpacing: 0,
+    color: AppColors.textSecondaryOnCard,
+  );
+
   static const TextStyle revenueAmount = TextStyle(
     inherit: false,
     fontFamily: 'Inter',

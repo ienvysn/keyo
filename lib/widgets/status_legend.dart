@@ -2,7 +2,7 @@ import 'package:keyo/theme/app_colors.dart';
 import 'package:keyo/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One swatch + label item inside a [StatusLegend].
+
 class StatusLegendItem {
   const StatusLegendItem({required this.color, required this.label});
 
@@ -10,9 +10,7 @@ class StatusLegendItem {
   final String label;
 }
 
-/// A Wrap of 10×10 rounded swatches with labels.
-///
-/// 6 between swatch and label, 12 between items, 8 between wrapped lines.
+
 class StatusLegend extends StatelessWidget {
   const StatusLegend({super.key, required this.items});
 

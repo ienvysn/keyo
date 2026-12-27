@@ -8,10 +8,6 @@ import 'package:material_ui/material_ui.dart';
 const double _kChartHeight = 100;
 const double _kBarGap = 5;
 
-/// Card with a heading row, revenue amount and a seven-bar weekly chart.
-///
-/// Bar heights are derived from [bars] relative to the largest value; the
-/// last bar is highlighted in blue, the rest are gray.
 class WeeklyRevenueCard extends StatelessWidget {
   const WeeklyRevenueCard({
     super.key,

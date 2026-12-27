@@ -4,8 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 /// Dashboard summary tile: small label above a large colored count.
 ///
-/// Width and height come from the parent; long labels wrap instead of
-/// clipping, so tiles grow with text scale.
 class MetricTile extends StatelessWidget {
   const MetricTile({
     super.key,

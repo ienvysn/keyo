@@ -86,7 +86,7 @@ class _TripsPageState extends State<TripsPage> {
                 onNewTap: () {},
               ),
               const SizedBox(height: 12),
-              _FilterPills(
+              FilterPillRow(
                 filters: _filters,
                 selected: _selectedFilter,
                 onSelected: (filter) {
@@ -117,37 +117,6 @@ class _TripsPageState extends State<TripsPage> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _FilterPills extends StatelessWidget {
-  const _FilterPills({
-    required this.filters,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final List<String> filters;
-  final String selected;
-  final ValueChanged<String> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (var i = 0; i < filters.length; i++) ...[
-            if (i > 0) const SizedBox(width: 8),
-            FilterPill(
-              label: filters[i],
-              selected: filters[i] == selected,
-              onTap: () => onSelected(filters[i]),
-            ),
-          ],
-        ],
-      ),
     );
   }
 }

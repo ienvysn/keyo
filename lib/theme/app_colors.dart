@@ -27,6 +27,11 @@ class AppColors {
   static const Color statusCancelled = Color(0xFFFFB020);
   static const Color chartBar = Color(0xFF454545);
 
+  // Vehicle status strips
+  static const Color vehicleAvailable = statusCompleted;
+  static const Color vehicleRented = vehicleStrip;
+  static const Color vehicleMaintenance = statusSoon;
+
   // Filters
   static const Color filterSelected = Color(0xFF292929);
 

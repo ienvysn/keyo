@@ -43,7 +43,7 @@ class _DashboardPageState extends State<DashboardPage> {
         child: Column(
           children: [
             AppHeader(
-              avatarInitials: 'AM',
+              avatarInitials: 'RK',
               onNotificationsTap: () {},
               onProfileTap: () {},
             ),
@@ -56,49 +56,57 @@ class _DashboardPageState extends State<DashboardPage> {
           ],
         ),
       ),
-      bottomNavigationBar: SizedBox(
-        child: Container(
-          decoration: const BoxDecoration(
-            border: Border(top: BorderSide(color: AppColors.border)),
-          ),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  DashboardNavItem(
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: AppColors.border)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            height: 72,
+            child: Row(
+              children: [
+                Expanded(
+                  child: DashboardNavItem(
                     icon: LucideIcons.house,
                     label: 'Home',
                     selected: _selectedIndex == 0,
                     onTap: () => _onItemTapped(0),
                   ),
-                  DashboardNavItem(
+                ),
+                Expanded(
+                  child: DashboardNavItem(
                     icon: LucideIcons.calendar_days,
                     label: 'Calendar',
                     selected: _selectedIndex == 1,
                     onTap: () => _onItemTapped(1),
                   ),
-                  DashboardNavItem(
+                ),
+                Expanded(
+                  child: DashboardNavItem(
                     icon: LucideIcons.route,
                     label: 'Trips',
                     selected: _selectedIndex == 2,
                     onTap: () => _onItemTapped(2),
                   ),
-                  DashboardNavItem(
+                ),
+                Expanded(
+                  child: DashboardNavItem(
                     icon: LucideIcons.car_front,
                     label: 'Vehicles',
                     selected: _selectedIndex == 3,
                     onTap: () => _onItemTapped(3),
                   ),
-                  DashboardNavItem(
+                ),
+                Expanded(
+                  child: DashboardNavItem(
                     icon: LucideIcons.menu,
                     label: 'More',
                     selected: _selectedIndex == 4,
                     onTap: () => _onItemTapped(4),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

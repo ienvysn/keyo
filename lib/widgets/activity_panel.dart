@@ -5,7 +5,6 @@ import 'package:keyo/widgets/status_legend.dart';
 import 'package:keyo/widgets/vehicle_activity_row.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Data for one [VehicleActivityRow] inside an [ActivityPanel].
 class ActivityEntry {
   const ActivityEntry({
     required this.plate,
@@ -18,8 +17,7 @@ class ActivityEntry {
   final Color statusColor;
 }
 
-/// Full-width card with a heading, optional status legend and a list of
-/// activity rows separated by dividers (no divider after the last row).
+
 class ActivityPanel extends StatelessWidget {
   const ActivityPanel({
     super.key,
@@ -47,19 +45,22 @@ class ActivityPanel extends StatelessWidget {
           ],
           if (entries.isNotEmpty) ...[
             const SizedBox(height: 14),
-            for (var i = 0; i < entries.length; i++) ...[
-              if (i > 0)
-                const Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: AppColors.border,
-                ),
-              VehicleActivityRow(
-                plate: entries[i].plate,
-                detail: entries[i].detail,
-                statusColor: entries[i].statusColor,
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              itemCount: entries.length,
+              separatorBuilder: (_, _) => const Divider(
+                height: 1,
+                thickness: 1,
+                color: AppColors.border,
               ),
-            ],
+              itemBuilder: (context, index) => VehicleActivityRow(
+                plate: entries[index].plate,
+                detail: entries[index].detail,
+                statusColor: entries[index].statusColor,
+              ),
+            ),
           ],
         ],
       ),

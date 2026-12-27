@@ -1,5 +1,7 @@
 import 'package:keyo/theme/app_colors.dart';
+import 'package:keyo/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
+
 
 class DashboardNavItem extends StatelessWidget {
   const DashboardNavItem({
@@ -22,16 +24,17 @@ class DashboardNavItem extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color),
+            Icon(icon, size: 21, color: color),
             const SizedBox(height: 5),
             Text(
               label,
-              style: TextStyle(fontSize: 12.5, color: color),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.bottomNavLabel.copyWith(color: color),
             ),
           ],
         ),

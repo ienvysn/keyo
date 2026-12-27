@@ -9,10 +9,7 @@ const double _kStripWidth = 4;
 const double _kTripStripHeight = 41;
 const double _kTripStripGap = 12;
 
-/// Vehicle summary card with a blue strip running the full card height.
-///
-/// Title = plate number, subtitle = model, usage and rate on one line.
-/// Height is content driven; long or scaled text wraps and grows the card.
+
 class VehicleCard extends StatelessWidget {
   const VehicleCard({
     super.key,
@@ -20,12 +17,16 @@ class VehicleCard extends StatelessWidget {
     required this.model,
     this.usage = '',
     this.rate = '',
+    this.stripColor = AppColors.vehicleStrip,
   });
 
   final String plate;
   final String model;
   final String usage;
   final String rate;
+
+  /// Status color for the full-height strip flush against the left edge.
+  final Color stripColor;
 
   String get _subtitle => [model, usage, rate]
       .where((part) => part.trim().isNotEmpty)
@@ -36,12 +37,12 @@ class VehicleCard extends StatelessWidget {
     return AppCardSurface(
       child: Stack(
         children: [
-          const Positioned(
+          Positioned(
             left: 0,
             top: 0,
             bottom: 0,
             width: _kStripWidth,
-            child: ColoredBox(color: AppColors.vehicleStrip),
+            child: ColoredBox(color: stripColor),
           ),
           Padding(
             padding: const EdgeInsets.all(_kCardPadding),
